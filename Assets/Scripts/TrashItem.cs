@@ -1,18 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class TrashItem : MonoBehaviour
 {
-    // Start is called before the first frame update
     void Start()
     {
-        
+        StartCoroutine(CheckDayAndDestroy());
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator CheckDayAndDestroy()
     {
-        
+        // Ждем небольшое время, чтобы GameManager успел получить данные из Firebase
+        // 0.5 - 1 секунда обычно достаточно для получения ответа от Firebase
+        yield return new WaitForSeconds(1f);
+
+        if (GameManager.Instance != null && GameManager.Instance.currentDay > 1)
+        {
+            gameObject.SetActive(false); 
+        }
     }
 }

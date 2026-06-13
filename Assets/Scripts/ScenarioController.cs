@@ -40,35 +40,27 @@ public class ScenarioController : MonoBehaviour
     [Header("Кровать")]
     public GameObject bedPrompt;
 
-    void Start()
+   public void StartDay1Scenario()
     {
-        if (battleUI != null)
-            battleUI.SetActive(false);
-
-        if (GameManager.Instance.currentDay == 1)
+        if (GameManager.Instance != null && GameManager.Instance.currentDay != 1)
         {
-            if (monster != null)
-                monster.SetActive(false);
-
-            if (nightBackground != null)
-                nightBackground.SetActive(false);
-
-            if (bedPrompt != null)
-                bedPrompt.SetActive(false);
-
-            StartCoroutine(MonsterTimerCoroutine());
+            Debug.LogWarning("[Сценарий] Запуск отменен: это не День 1.");
+            return;
         }
-        else
+
+        Debug.Log("[Сценарий] Инициализация Дня 1");
+
+        if (battleUI != null) battleUI.SetActive(false);
+        if (monster != null) monster.SetActive(false);
+        if (nightBackground != null) nightBackground.SetActive(false);
+        if (bedPrompt != null) bedPrompt.SetActive(false);
+
+        foreach (var trash in trashObjects)
         {
-            if (monster != null)
-                monster.SetActive(false);
-
-            foreach (var trash in trashObjects)
-            {
-                if (trash != null)
-                    trash.SetActive(false);
-            }
+            if (trash != null) trash.SetActive(false);
         }
+
+        StartCoroutine(MonsterTimerCoroutine());
     }
 
     IEnumerator MonsterTimerCoroutine()

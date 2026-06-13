@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8461931388195157107}
   - component: {fileID: 9170259259487774925}
   - component: {fileID: 6873155243278780404}
+  - component: {fileID: 3280134956292010062}
   m_Layer: 0
   m_Name: TrashBase
   m_TagString: Trash
@@ -121,7 +122,7 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0.2}
     oldSize: {x: 0.64, y: 0.64}
     newSize: {x: 0.64, y: 0.64}
     adaptiveTilingThreshold: 0.5
@@ -157,5 +158,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 888ae4c9a43c54fda83ecee65d39b94d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3280134956292010062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535583447773030991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba7828981ca9845b9aa1788fbd32f3c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

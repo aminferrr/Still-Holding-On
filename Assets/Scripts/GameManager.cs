@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.Video;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+    public VideoPlayer videoPlayer;
+    public GameObject loadingPanel;
 
     [Header("Ресурсы")]
     public float telo = 100f;
@@ -22,6 +25,8 @@ public class GameManager : MonoBehaviour
     private HUDManager hud;
     private bool isChangingDay = false;
 
+    public bool isDataLoaded = false; 
+
     void Awake()
     {
         if (Instance == null)
@@ -35,33 +40,41 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void Start()
-    {
-        StartCoroutine(InitializeGame());
-    }
+        void Start()
+        {
+            if (loadingPanel != null) loadingPanel.SetActive(true);
+            StartCoroutine(InitializeGame());
+        
+        }
 
-    IEnumerator InitializeGame()
+        IEnumerator InitializeGame()
     {
-        while (DatabaseManager.Instance == null)
-            yield return null;
+        // 1. Включаем панель и видео
+        if (loadingPanel != null) loadingPanel.SetActive(true);
+        if (videoPlayer != null) videoPlayer.Play();
+
+        // 2. Ждем 1 секунду
+        yield return new WaitForSeconds(1.5f);
+
+        // 3. Ждем базу
+        while (DatabaseManager.Instance == null) yield return null;
 
         bool loaded = false;
-
         DatabaseManager.Instance.LoadDay(day =>
         {
             currentDay = day;
             loaded = true;
-
-            Debug.Log("[GM] День загружен: " + currentDay);
+            isDataLoaded = true;
         });
+        while (!loaded) yield return null;
 
-        while (!loaded)
-            yield return null;
-
-        UpdateUI();
-
-        if (DayDirector.Instance != null)
-            DayDirector.Instance.StartCurrentDay();
+        // 4. Сначала выключаем панель
+        if (loadingPanel != null) loadingPanel.SetActive(false);
+        
+        // 5. ОБЯЗАТЕЛЬНО ОСТАНАВЛИВАЕМ ВИДЕО
+        if (videoPlayer != null) videoPlayer.Stop();
+        
+        UpdateUI();   
     }
 
     public void NextDay()

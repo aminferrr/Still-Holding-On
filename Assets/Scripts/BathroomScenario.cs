@@ -4,64 +4,64 @@ using System.Collections.Generic;
 
 public class BathroomScenario : MonoBehaviour
 {
-    [Header("Настройки сцены")]
     public GameObject reflectionImage;
-
-    [Header("Капча")]
     public GameObject captchaPanel;
-
-    [Header("Диалог")]
     public List<string> bathroomSentences;
     public List<Sprite> bathroomPortraits;
 
-    private bool isPlayed = false;
+    private bool isPlayed = false; // Защита от повторного запуска
 
-    IEnumerator Start()
+    // Вызывается DayDirector при активации контейнера дня
+        public void StartBathroomScenario()
     {
-        yield return new WaitForSeconds(1f);
-
-        if (GameManager.Instance.currentDay == 2)
-        {
-            Debug.Log("[ВАННАЯ] День 2");
-
-            yield return new WaitForSeconds(10f);
-
-            StartBathroomScenario();
-        }
+        // Убираем здесь setactive(true)
+        Debug.Log("[ВАННАЯ] Сценарий дня 2 готов (отражение пока скрыто).");
+        if (reflectionImage != null) reflectionImage.SetActive(false); // Убеждаемся, что оно выключено
+        if (captchaPanel != null) captchaPanel.SetActive(false);
     }
 
-    public void StartBathroomScenario()
+    // Вызывается из MirrorTrigger, когда игрок подходит к зеркалу
+    public void TriggerInteraction()
     {
-        if (isPlayed)
-            return;
-
-        StartCoroutine(ScenarioRoutine());
+        if (isPlayed) return;
+        
+        // Включаем отражение ТОЛЬКО когда подошли к зеркалу
+        if (reflectionImage != null) reflectionImage.SetActive(true);
+        
+        GameManager.Instance.StartCoroutine(ScenarioRoutine());
     }
+
+
 
     IEnumerator ScenarioRoutine()
     {
+        Debug.Log("Корутина ScenarioRoutine стартовала!");
         isPlayed = true;
 
-        if (reflectionImage != null)
-            reflectionImage.SetActive(true);
-
-        yield return new WaitForSeconds(0.5f);
+        isPlayed = true; // Блокируем повторный запуск
 
         bool dialogueDone = false;
-
         RoomDialogueManager.Instance.StartDialogue(
-            bathroomSentences,
-            bathroomPortraits,
-            () => dialogueDone = true);
-
+            bathroomSentences, 
+            bathroomPortraits, 
+            () => dialogueDone = true
+        );
+        
         yield return new WaitUntil(() => dialogueDone);
 
+        // Открываем капчу после диалога
         if (captchaPanel != null)
         {
             captchaPanel.SetActive(true);
-
-            Debug.Log(
-                "[ВАННАЯ] Панель капчи открыта");
+            Debug.Log("[ВАННАЯ] Панель капчи открыта!");
         }
     }
+    public void HideReflection()
+{
+    if (reflectionImage != null)
+    {
+        reflectionImage.SetActive(false);
+        Debug.Log("[ВАННАЯ] Отражение скрыто.");
+    }
+}
 }
